@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Pathfinding Simulator |Algorithm Visualization</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="title-section">
+      <div class="badge">Academic Demonstration</div>
+      <h1>Pathfinding <span class="highlight">Visualization</span></h1>
+      <p class="subtitle">Artificial Intelligence - Shortest Path Algorithm Simulation</p>
+    </div>
+  </div>
+
+  <div class="control-panel">
+    <div class="control-group">
+      <button class="btn btn-primary" id="startBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        Start Simulation
+      </button>
+      <button class="btn btn-secondary" id="resetBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        Reset Grid
+      </button>
+      <button class="btn btn-tertiary" id="wallBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="9" y1="3" x2="9" y2="21"></line>
+          <line x1="15" y1="3" x2="15" y2="21"></line>
+        </svg>
+        Generate Random Walls
+      </button>
+    </div>
+    <div class="stats-panel">
+      <div class="stat">
+        <span class="stat-label">Grid Size</span>
+        <span class="stat-value">20 x 12</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Algorithm</span>
+        <span class="stat-value">(A-Star)</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Status</span>
+        <span class="stat-value" id="simStatus">Idle</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="canvas-wrapper">
+    <canvas id="gameCanvas" width="800" height="480"></canvas>
+    <div class="canvas-overlay" id="canvasOverlay" style="display: none;">
+      <div class="overlay-content">
+        <div class="spinner"></div>
+        <p>Computing optimal path...</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-panel" id="infoPanel">
+    <div class="info-header">
+      <div class="indicator"></div>
+      <span class="info-title">System Log</span>
+    </div>
+    <div class="info-content" id="info">
+      System ready. Click "Start Simulation" to visualize the pathfinding algorithm.
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-color start"></div><span>Start Point</span></div>
+    <div class="legend-item"><div class="legend-color target"></div><span>Target Point</span></div>
+    <div class="legend-item"><div class="legend-color wall"></div><span>Obstacle (Wall)</span></div>
+    <div class="legend-item"><div class="legend-color path"></div><span>Path Found</span></div>
+    <div class="legend-item"><div class="legend-color open"></div><span>Open Space</span></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
